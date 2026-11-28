@@ -48,7 +48,7 @@ class PotatoBot(commands.Bot):
             await bot.process_commands(message)
         elif message.author.id != bot.user.id:
             text = message.content
-            pos = text.find("im")
+            pos = text.maketrans().lower().find("im ")
             if (pos != -1):
                 num = random.randint(0, 100)
                 if (num == 50):
